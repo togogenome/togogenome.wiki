@@ -20,3 +20,5 @@ test:
 production:
   <<: *defaults
 ```
+
+上記の例では、RDFストアを `'http://dev.togogenome.org/sparql-test'`、全文検索エンジン(Solr) を `'http://example.com/test'` に設定しています。
