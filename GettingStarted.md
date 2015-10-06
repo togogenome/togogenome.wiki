@@ -119,8 +119,14 @@ $ cp config/stanza.yml.sample config/stanza.yml
 endpoint.yml では 外部サービスのエンドポイント、
 stanza.yml では レポートページに出すスタンザを管理します。
 
-詳しい内容については [[利用するサービスのエンドポイントを設定する|SettingEndpoint]], [[レポートページに出すスタンザを管理する|SettingStanzaList]] になります。
+ここでは、localhost:9292 で togostanza を起動しているので、
+以下のコマンドで `uri` 部分を一括変換します。
 
+```sh
+$ sed -i -e "s/togostanza.org/localhost:9292/g" config/stanza.yml
+```
+
+詳しい内容については [利用するサービスのエンドポイントを設定する](SettingEndpoint), [レポートページに出すスタンザを管理する](SettingStanzaList) になります。
 
 #### 起動
 
