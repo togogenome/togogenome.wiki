@@ -51,12 +51,6 @@ $ git clone git@github.com:togostanza/togostanza.git
 $ cd togostanza
 ```
 
-ブランチを真核生物開発版にします。
-
-```sh
-$ git checkout dev
-```
-
 Bundler を使って依存ライブラリをインストールします。
 
 ```sh
@@ -79,7 +73,7 @@ $ bundle exec rackup
 ### TogoGenomeのインストールと起動
 #### 前提
 
-あらかじめ Ruby 2.1 と Bundler をインストールしておいてください。
+あらかじめ Ruby と Bundler をインストールしておいてください。
 
 ```sh
 $ ruby -v
@@ -98,11 +92,6 @@ $ git clone git@github.com:togogenome/togogenome.git
 $ cd togogenome
 ```
 
-ブランチを真核生物開発版にします。
-
-```sh
-$ git checkout develop
-```
 Bundler を使って依存ライブラリをインストールします。
 
 ```sh
