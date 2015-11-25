@@ -210,8 +210,8 @@ app/views/virus/show.html.haml を以下のように更新します。
 
 HTML の構造は他のレポートページと同様になり、TogoGenome 用の CSS が綺麗に適応されます。
 
-`Stanza.providers.viruses.togostanza` や `Stanza.providers.viruses.nanostanza` で、
-Enumerable な何かを呼んでますが、こちらが一番最初に更新した stanza.yml に記述したスタンザの配列データになります。
+`Stanza.providers.viruses.togostanza` や `Stanza.providers.viruses.nanostanza` に対し
+アクセスしていますが、こちらが一番最初に更新した stanza.yml に記述したスタンザの配列データになります。
 `nanostanza:` の `uri:` や `span:`、`togostanza:` の `uri:`, `name:` で指定していた情報を `each` で順次アクセスし、表示やタグの生成に利用しています。
 
 ### ルーティングの更新
