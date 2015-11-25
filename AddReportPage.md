@@ -112,11 +112,10 @@ end
 
 この id は Rails の Active Record が生成する id とは異なります。
 TogoGenome はデータストアとして RDBMS ではなく RDFを用いているため、SPARQL で検索する上で必要な URI を構築しやすい形で id を用いています。
-
 具体的には、以下の environment のレポートページ http://togogenome.org/environment/MEO_0000006 の場合、
 id は `"MEO_0000006"` を受け付け、URI `<http://identifiers.org/environment/MEO_0000006>` をSPARQL検索に用います。
 
-`Virus.find` は Virusに関する情報(正確には、画面の表示時に必要なラベル名) を取得するメソッドとして用意しましたが、まだ実装はありません。
+`show` アクション内の 2行目 `Virus.find` は Virusに関する情報(正確には、画面の表示時に必要なラベル名) を取得するメソッドとして用意しましたが、まだ実装はありません。
 次のステップで実装しようと思います。
 
 ### Virus モデルを実装する
@@ -233,7 +232,7 @@ config/routes.rb を更新し、GET `/virus/:id` と virus コントローラの
 constraints の指定により、
 id の形式として、正規表現 `/[\w\-\:\.]+/` にマッチするもののみにしています。
 
-こちらは、その id の仕様に合わせて策定して下さい。
+こちらは、その id の仕様に合わせて指定して下さい。
 
 ### サーバの起動
 
