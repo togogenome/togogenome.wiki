@@ -225,7 +225,25 @@ config/routes.rb を更新し、GET `/virus/:id` と virus コントローラの
 
 次に、
 `resources :virus, only: %w(show), constraints: { id: /[\w\-\:\.]+/ }`
-を`:gene` や `:organism` ... 等の近くに追加します。
+を追加します。
+
+```ruby
+ TogoGenome::Application.routes.draw do
+   root to: 'root#index'
+ 
+   ...(snip)...
+
+   resources :gene,        only: %w(show), constraints: { id: /[\w\-\:\.\/]+/ }
+   resources :organism,    only: %w(show), constraints: { id: /[\w\-\:\.]+/ }
+   resources :environment, only: %w(show), constraints: { id: /[\w\-\:\.]+/ }
+   resources :phenotype,   only: %w(show), constraints: { id: /MPO_\d+/ }
+   resources :virus,       only: %w(show), constraints: { id: /[\w\-\:\.]+/ } # <= 追加
+ 
+   namespace :api do
+     post '/gggenome', to: 'gggenome#show'
+   end
+ end
+```
 
 これで、`GET /virus/:id` でアクセスできるようになりました。
 
