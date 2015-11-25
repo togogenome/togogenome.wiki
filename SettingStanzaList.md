@@ -3,12 +3,12 @@
 レポートページに出すスタンザは[YAML](http://www.yaml.org/)形式の設定ファイル config/stanza.yml で管理します。
 
 このファイルは開発環境によって設定が異なることから Gitの管理下には入れておりません。
-そのため git clone した後、雛形である [config/stanza.yml.sample](https://github.com/togogenome/togogenome/blob/develop/config/stanza.yml.sample)を参考に用意する必要があります。
+そのため git clone した後、雛形である [config/stanza.yml.sample](https://github.com/togogenome/togogenome/blob/master/config/stanza.yml.sample)を参考に用意する必要があります。
 
 stanza.yml に記載した情報をアプリケーション内で扱うために [SettingsLogic](https://github.com/binarylogic/settingslogic) を用いており、
 ルート階層 `defaults` にベースとなる内容を記述し、その差分を Rails の各環境(`development` 、`test` 、`production`) ごとに書いていきます。
 
-[config/stanza.yml.sample](https://github.com/togogenome/togogenome/blob/develop/config/stanza.yml.sample) を元に説明します。
+[config/stanza.yml.sample](https://github.com/togogenome/togogenome/blob/master/config/stanza.yml.sample) を元に説明します。
 
 まず、`defaults` には `providers` というキーのみを持ち、その直下には 各レポートページ (Geneレポートページである `genes`、 Organism レポートページの `organisms`、 Environment レポートページの `environments`、Phenotype レポートページの `phenotypes`) になります。
 
