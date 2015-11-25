@@ -14,7 +14,7 @@
 ### 設定ファイル(stanza.yml)の更新
 
 まずは、設定ファイル([config/stanza.yml](https://github.com/togogenome/togogenome/blob/master/config/stanza.yml.sample))を更新しますが、
-基本的な話は、[レポートページに出すスタンザを管理する](SettingStanzaList.md) に記載しておりますのでご一読下さい。
+基本的な話は、[レポートページに出すスタンザを管理する](https://github.com/togogenome/togogenome/wiki/SettingStanzaList) に記載しておりますのでご一読下さい。
 
 `genes:` や `organisms:` 等の階層で、レポートページが分けており、
 その階層に新たに `viruses:` を追加し、そのスタンザの情報を記述していきます。
