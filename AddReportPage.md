@@ -53,7 +53,7 @@ defaults: &defaults
         name: Virus names
 ```
 
-### コントローラとビューの雛形を作成
+### Virusレポートページのコントローラとビューの雛形を作成
 
 コントローラとビューの作成を `rails g controller` コマンドで行います。
 
@@ -108,17 +108,16 @@ class VirusController < ApplicationController
 end
 ```
 
-show アクションは、paramater として id を受け取ります。
+`show` アクションは、paramater として id を受け取ります。
 
 この id は Rails の Active Record が生成する id とは異なります。
 TogoGenome はデータストアとして RDBMS ではなく RDFを用いているため、SPARQL で検索する上で必要な URI を構築しやすい形で id を用いています。
 
-具体的には、以下の environment のレポートページの場合、
-http://togogenome.org/environment/MEO_0000006
-id は "MEO_0000006" を受け付け、URI `<http://identifiers.org/environment/MEO_0000006>` でSPARQLに用います。
+具体的には、以下の environment のレポートページ http://togogenome.org/environment/MEO_0000006 の場合、
+id は `"MEO_0000006"` を受け付け、URI `<http://identifiers.org/environment/MEO_0000006>` をSPARQL検索に用います。
 
 `Virus.find` は Virusに関する情報(正確には、画面の表示時に必要なラベル名) を取得するメソッドとして用意しましたが、まだ実装はありません。
-次のステップでは モデル側を実装しようと思います。
+次のステップで実装しようと思います。
 
 ### Virus モデルを実装する
 
@@ -151,9 +150,11 @@ class Virus
 end
 ```
 
-引数に id を受け取り、それを元に 名前を求めています。
+引数に id を受け取り、それを元に名前を求めています。
+`query` メソッドは、引数のSPARQL文字列で、SPARQLエンドポイントへの問い合わせを行う、Queryableモジュールのメソッドです。
 
-具体的に id に "11520" の場合、以下の SPARQL を発行し、
+
+ここでは、具体的に id に `"11520"` が渡された場合、以下の SPARQL を発行し、
 
 ```sql
 SELECT DISTINCT ?name
@@ -163,12 +164,12 @@ WHERE {
 }
 ```
 
-結果としては、"Influenza B virus" が取れ、
-find メソッドの返り値としては `#<OpenStruct name="Influenza B virus">` になります。
+結果としては、`[{name: "Influenza B virus"}]` が`query`メソッドの結果としては取得でき、
+`find` メソッドの返り値としては `<OpenStruct name="Influenza B virus">` になります。
 
-この find メソッドに関して、メソッド名や返り値の形式には、特に決まりはありません。
+この `find` メソッドに関して、メソッド名や返り値の形式には、特に決まりはありません。
 
-find というメソッド名は Rails に合わせて付けており、
+`find` というメソッド名は Rails に合わせて付けており、
 `@virus = Virus.find(id)` で取得したオブジェクトに、`@virus.name` という形でアクセスできると自然な感じになると思いそう記述しています。
 
 文字列でラベル名を返すメソッドにして、それを直接表示しても問題ありませんが、
@@ -211,5 +212,6 @@ app/views/virus/show.html.haml を以下のように更新します。
 HTML の構造は他のレポートページと同様になり、TogoGenome 用の CSS が綺麗に適応されます。
 
 `Stanza.providers.viruses.togostanza` や `Stanza.providers.viruses.nanostanza` で、
-enumerable な何かを呼んでますが、こちらが一番最初に更新した stanza.yml に記述した配列のデータになります。
-nanostanza の uri や span、togostanza の uri, name を `each` で順次表示しています。
+Enumerable な何かを呼んでますが、こちらが一番最初に更新した stanza.yml に記述したスタンザの配列データになります。
+`nanostanza:` の `uri:` や `span:`、`togostanza:` の `uri:`, `name:` で指定していた情報を `each` で順次アクセスし、表示やタグの生成に利用しています。
+
