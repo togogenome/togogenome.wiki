@@ -7,7 +7,7 @@
 - コントローラの作成
 - ビューの作成
 - モデルの作成
-- ルーティングの追加
+- ルーティングの記述
 
 本ページでは、"Virus" というレポートページを作る前提で、その手順を紹介していきます。
 
@@ -215,3 +215,43 @@ HTML の構造は他のレポートページと同様になり、TogoGenome 用�
 Enumerable な何かを呼んでますが、こちらが一番最初に更新した stanza.yml に記述したスタンザの配列データになります。
 `nanostanza:` の `uri:` や `span:`、`togostanza:` の `uri:`, `name:` で指定していた情報を `each` で順次アクセスし、表示やタグの生成に利用しています。
 
+### ルーティングの更新
+
+config/routes.rb を更新し、GET `/virus/:id` と virus コントローラの show アクションを結び付けます。
+
+まず、config/routes.rb の2行目あたりにある `get "virus/show"` を削除します。
+
+これは、序盤の `bundle exec rails g controller virus show` コマンド実行時に追加されたものですが
+これでは、`GET /virus/show` という URL になるので消します。
+
+次に、
+`resources :virus, only: %w(show), constraints: { id: /[\w\-\:\.]+/ }`
+を`:gene` や `:organism` ... 等の近くに追加します。
+
+これで、`GET /virus/:id` でアクセスできるようになりました。
+
+constraints の指定により、
+id の形式として、正規表現 `/[\w\-\:\.]+/` にマッチするもののみにしています。
+
+こちらは、その id の仕様に合わせて策定して下さい。
+
+### サーバの起動
+
+最後に、サーバを起動して下さい。
+
+```sh
+$ bundle exec rails s                                                                                          130 ↵
+=> Booting Thin
+=> Rails 3.2.22 application starting in development on http://0.0.0.0:3000
+=> Call with -d to detach
+=> Ctrl-C to shutdown server
+Thin web server (v1.6.3 codename Protein Powder)
+Maximum connections set to 1024
+Listening on 0.0.0.0:3000, CTRL+C to stop
+```
+
+以下の URL でアクセスできれば完成です、お疲れさまでした。
+
+http://localhost:3000/virus/11520
+
+尚、チュートリアルの実施後のソースコードは[こちら](https://github.com/togogenome/togogenome/tree/tutorial-add-report_page)、[変更差分](https://github.com/togogenome/togogenome/compare/master...tutorial-add-report_page) です。
